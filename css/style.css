@@ -581,34 +581,46 @@ canvas { display: block; width: 100%; height: auto; background-color: #e2e8f0; }
     display: none !important;
   }
 }
-
-/* Các tùy chỉnh khi màn hình là điện thoại (dưới 768px) */
+/* =========================================================
+   CÁC TÙY CHỈNH KHI MÀN HÌNH LÀ ĐIỆN THOẠI (DƯỚI 768PX)
+   ========================================================= */
 @media (max-width: 768px) {
-  /* Style cho thanh Header Điện thoại (Giống ảnh 2 & 3) */
+  /* Ép toàn bộ khung màn hình xếp dọc (Header ở trên, nội dung ở dưới) */
+  .dashboard-wrapper {
+    display: flex;
+    flex-direction: column !important;
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  /* Cố định Header sát trên cùng */
   .mobile-header {
     display: flex;
     align-items: center;
     padding: 15px 20px;
     background-color: #ffffff;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05); /* Viền đổ bóng nhẹ để tách lớp */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
     width: 100%;
     box-sizing: border-box;
+    flex-shrink: 0;
   }
   
-  /* Font chữ logo trên điện thoại */
   .mobile-logo-text {
     font-size: 22px;
     font-weight: 700;
-    color: #1877f2; /* Màu xanh tương đồng */
+    color: #1877f2;
     margin-left: 10px;
   }
 
+  /* Nội dung cuộn mượt mà phía dưới Header */
   .main-content {
     padding: 0;
-    width: 100vw;
+    width: 100%;
+    flex: 1;
+    overflow-y: auto;
+    box-sizing: border-box;
   }
   
-  /* Bố cục thanh trạng thái (Ngang y như hình 2) */
   .header-status {
     display: flex;
     flex-direction: row;
@@ -638,11 +650,34 @@ canvas { display: block; width: 100%; height: auto; background-color: #e2e8f0; }
     box-sizing: border-box;
   }
 
-  /* Đảm bảo Menu khi trượt ra đè lên toàn bộ web (Giống ảnh 3) */
+  /* Đảm bảo Menu trượt ra đè lên mọi thứ (Giống ảnh 2) */
   .sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Ẩn menu sang bên trái */
+    width: 260px;
+    height: 100vh;
+    background: white;
     z-index: 1000;
+    transition: left 0.3s ease;
   }
+
+  .sidebar.open {
+    left: 0;
+  }
+
   .menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.5);
     z-index: 999;
+    display: none;
+  }
+
+  .menu-overlay.show {
+    display: block;
   }
 }
